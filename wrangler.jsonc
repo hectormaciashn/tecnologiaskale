@@ -1,0 +1,48 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Base config shared by every environment. Deploy always with --env staging | --env production.
+  "name": "skale-mundi",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "observability": {
+    "enabled": true
+  },
+
+  "env": {
+    // Branch: develop  ->  https://staging.tecnologiaskale.com (protect it with Cloudflare Access)
+    "staging": {
+      "name": "skale-mundi-staging",
+      "workers_dev": false,
+      "preview_urls": false,
+      "routes": [{ "pattern": "staging.tecnologiaskale.com", "custom_domain": true }],
+      "vars": {
+        "CONTACT_TO_EMAIL": "contacto@tecnologiaskale.com",
+        "CONTACT_FROM_EMAIL": "Sitio web Skale Mundi (staging) <web@tecnologiaskale.com>"
+      }
+      // Secrets (dashboard or `npx wrangler secret put <NAME> --env staging`):
+      //   RESEND_API_KEY, TURNSTILE_SECRET_KEY
+    },
+
+    // Branch: master  ->  https://tecnologiaskale.com (www redirects to the apex in next.config.ts)
+    "production": {
+      "name": "skale-mundi-production",
+      "workers_dev": false,
+      "preview_urls": false,
+      "routes": [
+        { "pattern": "tecnologiaskale.com", "custom_domain": true },
+        { "pattern": "www.tecnologiaskale.com", "custom_domain": true }
+      ],
+      "vars": {
+        "CONTACT_TO_EMAIL": "contacto@tecnologiaskale.com",
+        "CONTACT_FROM_EMAIL": "Sitio web Skale Mundi <web@tecnologiaskale.com>"
+      }
+      // Secrets (dashboard or `npx wrangler secret put <NAME> --env production`):
+      //   RESEND_API_KEY, TURNSTILE_SECRET_KEY
+    }
+  }
+}
