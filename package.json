@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "check": "npm run lint && npm run typecheck && npm run build",
     "cf:build:staging": "opennextjs-cloudflare build --env staging",
     "cf:build:production": "opennextjs-cloudflare build --env production",

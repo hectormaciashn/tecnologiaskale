@@ -46,3 +46,10 @@ next-env.d.ts
 .wrangler/
 .dev.vars*
 !.dev.vars.example
+
+# Herramientas locales del editor (no se versionan)
+.claude/
+.agents/
+CLAUDE.md
+AGENTS.md
+skills-lock.json
